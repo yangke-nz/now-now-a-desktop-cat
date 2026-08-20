@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Now Now</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"
+    />
+    <style>
+      /* Every layer from the root down has to be transparent, or the window
+         composites an opaque rectangle regardless of what Electron was told. */
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+        overflow: hidden;
+        /* The cat is not text; nothing here should be selectable or show a
+           caret / I-beam when the window is interactive. */
+        user-select: none;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

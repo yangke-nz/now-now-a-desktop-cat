@@ -1,0 +1,27 @@
+{
+  "name": "now-now",
+  "version": "0.1.0",
+  "description": "A desktop pet of my cat, Now Now",
+  "author": "Ke Yang",
+  "license": "MIT",
+  "private": true,
+  "main": "./out/main/index.js",
+  "scripts": {
+    "assets": "node scripts/import-art.mjs",
+    "predev": "npm run assets",
+    "dev": "electron-vite dev",
+    "prebuild": "npm run assets",
+    "build": "electron-vite build",
+    "dist": "npm run build && electron-builder",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+  },
+  "devDependencies": {
+    "electron": "^43.4.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "pixi.js": "8.19.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.5"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "window": {
+    "width": 580,
+    "height": 414
+  },
+  "root": [
+    290,
+    324
+  ],
+  "layers": [
+    {
+      "name": "shadow",
+      "file": "shadow.png",
+      "parent": null,
+      "pivot": [
+        166,
+        45
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "silhouette": false
+    },
+    {
+      "name": "body",
+      "file": "body.png",
+      "parent": null,
+      "pivot": [
+        151,
+        240
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "silhouette": true
+    },
+    {
+      "name": "tail",
+      "file": "tail.png",
+      "parent": "body",
+      "pivot": [
+        183,
+        60
+      ],
+      "position": [
+        78,
+        137
+      ],
+      "silhouette": true,
+      "behind": true,
+      "rotationDeg": -24
+    },
+    {
+      "name": "head",
+      "file": "head.png",
+      "parent": "body",
+      "pivot": [
+        75,
+        140
+      ],
+      "position": [
+        199,
+        79
+      ],
+      "silhouette": true,
+      "closedFile": "head-closed.png"
+    }
+  ]
+}

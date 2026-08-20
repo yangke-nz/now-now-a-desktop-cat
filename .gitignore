@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+
+# The art sheet and the source photographs are held outside git. assets/ is
+# generated from pic/ by scripts/import-art.mjs, and is committed BECAUSE pic/
+# is not — it is what the app actually loads.
+pic/
+
+# OS cruft
+.DS_Store
+Thumbs.db

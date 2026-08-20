@@ -1,0 +1,53 @@
+# Packaging config for electron-builder. Only used by `npm run dist`; the app
+# itself and `npm run build` know nothing about it.
+#
+# Run:  npm run dist   ->  "dist/Now Now-Setup-<version>.exe"
+
+appId: com.nownow.desktopcat
+productName: Now Now
+copyright: Copyright © 2026
+
+directories:
+  output: dist
+
+# What goes inside app.asar. electron-vite has already bundled main, preload and
+# renderer into out/, so the TypeScript sources and the asset script are not
+# needed at runtime and only make the download bigger.
+files:
+  - out/**
+  - package.json
+
+# assets/ has to sit OUTSIDE the asar, next to it in resources/.
+#
+# src/main/assets.ts resolves the assets directory as
+#   app.isPackaged ? process.resourcesPath/assets : app.getAppPath()/assets
+# and process.resourcesPath is exactly where extraResources lands. The main
+# process reads cat.json from here for the window size, and tray.png for the
+# tray icon. The renderer does NOT use this copy — Vite bundles its own into
+# out/renderer, which is inside the asar and loaded relative to index.html.
+# Only the two files main actually opens. preview.png is a debug composite and
+# icon.png is consumed at build time; neither belongs in a shipped app.
+extraResources:
+  - from: assets
+    to: assets
+    filter:
+      - cat.json
+      - tray.png
+
+win:
+  target: nsis
+  # electron-builder derives the .ico from this PNG, which is why the importer
+  # writes it at 256 - smaller and it refuses.
+  icon: assets/icon.png
+
+nsis:
+  # A real installer with a UI rather than a one-click that just runs. The cat
+  # installs per-user, so no admin prompt and no UAC dialog.
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Now Now
+  artifactName: ${productName}-Setup-${version}.${ext}
+  uninstallDisplayName: ${productName}
