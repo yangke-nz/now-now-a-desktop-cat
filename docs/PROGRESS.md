@@ -189,6 +189,23 @@ Run anyway. Fixing it properly needs a bought code-signing certificate
 "signing with signtool.exe" lines in the build output are electron-builder
 stamping the binaries, not authenticode signing.
 
+### Publishing the installer
+
+`dist/` is gitignored; the exe is attached to a GitHub release instead. README
+links to `/releases/latest`, which always resolves to the newest one, so the link
+needs no editing per version.
+
+```
+gh release create v0.1.0 "dist/Now Now-Setup-0.1.0.exe" --title "Now Now 0.1.0" --notes "Windows, per-user install, unsigned."
+```
+
+Without `gh`: Releases -> Draft a new release -> attach the file.
+
+- Tag matches `version` in `package.json`, which is also the number in the
+  filename.
+- Attach only the `.exe`. The `.exe.blockmap` beside it is for electron-updater
+  differential downloads, and this app has no auto-updater.
+
 **Verified** by installing nothing and running `dist/win-unpacked/Now Now.exe`
 directly: window came up at 580×414 (so `cat.json` resolved through
 `process.resourcesPath`), the cat rendered (so the art loaded from inside the

@@ -28,7 +28,19 @@ underneath — so it lives on the desktop without ever getting in the way.
   focus, and click-through everywhere except the cat's own pixels.
 - **Lives in the tray** — hide, show, or quit from the notification area.
 
-## Running it
+## Getting it
+
+**[Download the installer](https://github.com/yangke-nz/now-now-a-desktop-cat/releases/latest)**
+— `Now Now-Setup-<version>.exe`, Windows, about 100 MB. Run it and the cat is on
+your desktop; it installs per-user, so there is no admin prompt.
+
+The installer is unsigned, so Windows SmartScreen shows *"Windows protected your
+PC"* on first run — **More info → Run anyway**. Nothing else to configure; the
+cat appears bottom-left and lives in the notification area.
+
+To remove it: Settings → Apps → Now Now → Uninstall.
+
+## Building it yourself
 
 ```bash
 npm install
@@ -110,7 +122,6 @@ No AI model runs at runtime. The app only plays back pre-baked textures.
 
 - Windows only in practice. The window flags include the macOS incantations, but
   nothing has been tested there.
-- The installer is unsigned, so Windows SmartScreen will warn on first run.
 - The cat is about 300 px tall and sits in a window a little larger than that,
   leaving room for the tail to swing.
 
