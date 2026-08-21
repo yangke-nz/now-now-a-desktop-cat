@@ -1,11 +1,11 @@
 # Now Now — progress and working knowledge
 
-Handover notes for picking this up on another machine. `SPEC.md` is the brief and
-is still the source of truth for *what* to build; this file records *where it got
-to*, *why things are the way they are*, and the platform traps that cost real
-time to find.
+Handover notes for picking this up on another machine. `SPEC.md` is the source of
+truth for *what* this is and *how it is put together*; this file records *how it
+got there*, the measurements behind the numbers, and the platform traps that cost
+real time to find.
 
-Last updated: 2026-08-20.
+Last updated: 2026-08-21.
 
 ---
 
@@ -103,7 +103,8 @@ src/main/
   window.ts      the BrowserWindow and all its flags
   input.ts       everything that crosses IPC: click-through, drag, walk
   displays.ts    keeps the cat on a real monitor
-  tray.ts        tray icon + Show/Hide/Quit
+  tray.ts        tray icon + Show/Hide, Run at startup, Quit
+  startup.ts     the OS login item behind "Run at startup"
   assets.ts      assets dir + window size read from the art manifest
 src/preload/
   index.ts       the whole IPC surface (5 methods)
@@ -118,7 +119,7 @@ src/renderer/src/
 scripts/
   import-art.mjs   art sheet -> layer PNGs + cat.json + tray/app icons + preview
 docs/
-  SPEC.md          the brief
+  SPEC.md          the spec, and the architecture as built
   PROGRESS.md      this file
   screenshot.png   used by README.md
 pic/               NOT in git — see "Why assets/ is committed and pic/ is not"
@@ -594,7 +595,14 @@ this comes up again, the measurement to check first is how much of the shadow
 falls *outside* the caster's own silhouette.
 
 **Deferred by the spec, do not build:** fullscreen-app detection, settings UI,
-multiple cats, sound, click reactions, launch-on-startup.
+multiple cats, sound, click reactions.
+
+**Launch-on-startup is built** and is no longer deferred: a "Run at startup"
+checkbox in the tray menu, backed by `app.setLoginItemSettings` in
+`main/startup.ts` — the per-user Run key on Windows, so there is no settings file
+of ours. It is disabled in development, where `process.execPath` is
+`node_modules`' electron.exe, so the only way to exercise it end to end is an
+installed `npm run dist` build.
 
 ---
 

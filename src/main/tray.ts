@@ -1,6 +1,7 @@
 import { BrowserWindow, Menu, Tray, nativeImage } from 'electron'
 import { join } from 'node:path'
 import { assetsDir } from './assets'
+import { canOpenAtLogin, opensAtLogin, setOpensAtLogin } from './startup'
 
 /**
  * The app has no window chrome and is not in the taskbar, so the tray menu is
@@ -19,6 +20,18 @@ export function createTray(win: BrowserWindow): Tray {
           click: () => {
             if (win.isVisible()) win.hide()
             else win.showInactive()
+            render()
+          }
+        },
+        {
+          label: 'Run at startup',
+          type: 'checkbox',
+          enabled: canOpenAtLogin(),
+          checked: canOpenAtLogin() && opensAtLogin(),
+          click: (item) => {
+            setOpensAtLogin(item.checked)
+            // Rebuild from what the OS reports rather than trusting the click:
+            // if the write was refused the tick goes back where it was.
             render()
           }
         },

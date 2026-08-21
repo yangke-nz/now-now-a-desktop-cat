@@ -11,7 +11,8 @@ const DRAG_POLL_MS = 16
  *
  * ## Click-through
  *
- * The window is a 300x300 rectangle; the cat is a smaller shape inside it. The
+ * The window is a rectangle sized from the art manifest; the cat is a smaller
+ * shape inside it, and the tail's sweep is most of the difference. The
  * renderer tests the cursor against the cat's alpha and tells us when the
  * answer flips:
  *

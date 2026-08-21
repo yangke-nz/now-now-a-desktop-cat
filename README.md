@@ -26,7 +26,8 @@ underneath — so it lives on the desktop without ever getting in the way.
   down wherever the cursor is.
 - **Stays out of the way** — always on top, never in the taskbar, never steals
   focus, and click-through everywhere except the cat's own pixels.
-- **Lives in the tray** — hide, show, or quit from the notification area.
+- **Lives in the tray** — hide, show, quit, or have them turn up on their own
+  at every login, all from the notification area.
 
 ## Getting it
 
@@ -113,7 +114,9 @@ No AI model runs at runtime. The app only plays back pre-baked textures.
 
 ## Further reading
 
-- **[docs/SPEC.md](docs/SPEC.md)** — the brief: what this is meant to be.
+- **[docs/SPEC.md](docs/SPEC.md)** — what this is meant to be, and how the built
+  thing is put together: the process split, the click-through scheme, the scene
+  graph, the asset pipeline.
 - **[docs/PROGRESS.md](docs/PROGRESS.md)** — where it got to, why things are built the way
   they are, and the Windows platform traps that cost real time to find. Read this
   before changing anything in `src/main` or the art pipeline.
