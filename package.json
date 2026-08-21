@@ -1,6 +1,6 @@
 {
   "name": "now-now",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A desktop pet of my cat, Now Now",
   "author": "Ke Yang",
   "license": "MIT",
@@ -8,6 +8,7 @@
   "main": "./out/main/index.js",
   "scripts": {
     "assets": "node scripts/import-art.mjs",
+    "check:clearance": "node scripts/check-clearance.mjs",
     "predev": "npm run assets",
     "dev": "electron-vite dev",
     "prebuild": "npm run assets",

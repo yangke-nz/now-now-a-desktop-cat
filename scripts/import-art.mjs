@@ -19,7 +19,7 @@
 import { deflateSync, inflateSync } from 'node:zlib'
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(ROOT, 'assets')
@@ -67,8 +67,12 @@ function encodePng(rgba, width, height) {
   ])
 }
 
-/** Minimal 8-bit RGBA decoder — enough for the sheets we import. */
-function decodePng(buf) {
+/**
+ * Minimal 8-bit RGBA decoder — enough for the sheets we import, and for the
+ * layers this script writes. Exported for check-clearance.mjs, which reads them
+ * back; one PNG codec in the repository is enough.
+ */
+export function decodePng(buf) {
   if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG')
   let pos = 8
   let width = 0
@@ -456,6 +460,17 @@ const TAIL_SWEEP_DEG = 26
 const TAIL_REST_DEG = -24
 
 /**
+ * Overall cat height in the window, in final pixels. The brief asked for
+ * ~300 px, which read as bigger than wanted on screen.
+ *
+ * Everything downstream is derived from this, so changing it is the one knob
+ * for the cat's size - but the constants below that are also in FINAL pixels
+ * have to be re-checked against it. HEAD_DISSOLVE.band scales with it;
+ * MOTION_MARGIN deliberately does not. Both say why.
+ */
+const TARGET_HEIGHT = 220
+
+/**
  * How the head's outline is dissolved into the chest. See dissolveEdgeBelow().
  *
  * `from` is bounded on BOTH sides, and the window is narrow:
@@ -473,9 +488,12 @@ const TAIL_REST_DEG = -24
  * wider band makes up for the later start so the outline still dissolves rather
  * than ending on a line.
  *
- * `band` is how far in from the outline the fade reaches, in final pixels.
+ * `band` is how far in from the outline the fade reaches, in final pixels. The
+ * 16 was tuned on the 300 px cat, so it is scaled rather than held constant: a
+ * fixed band reaches proportionally further into a smaller head, and the chin is
+ * what pays for that.
  */
-const HEAD_DISSOLVE = { from: 0.88, band: 16 }
+const HEAD_DISSOLVE = { from: 0.88, band: Math.round((16 * TARGET_HEIGHT) / 300) }
 
 const COMPOSITION = {
   // Ground contact: the root sits where the cat meets the desk.
@@ -513,9 +531,6 @@ const COMPOSITION = {
   }
 }
 
-/** Overall cat height in the window, per the spec's ~300 px target. */
-const TARGET_HEIGHT = 300
-
 /**
  * Slack for the motions that do not rotate: the body's breath (about 3% of its
  * height, growing upward off the ground contact and carrying the head with it),
@@ -526,6 +541,12 @@ const TARGET_HEIGHT = 300
  *
  * The tail is NOT covered here - it swings far too wide for a constant, so its
  * sweep is measured from TAIL_SWEEP_DEG where the extent is computed.
+ *
+ * Measured on the 300 px cat and deliberately NOT scaled with TARGET_HEIGHT:
+ * two of the three motions it covers (the walk bob, the head lift while held)
+ * are fixed pixel counts in behaviour.ts and do not shrink with the art. The
+ * margin only buys transparent pixels at the top of the window, so erring
+ * generous is the cheap direction.
  */
 const MOTION_MARGIN = 24
 
@@ -825,4 +846,8 @@ function main() {
   console.log('  wrote assets/preview.png (debug composite)')
 }
 
-main()
+// Only run the import when this file IS the command being run. check-clearance.mjs
+// imports it for the decoder, and importing it must not rebuild the art.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main()
+}

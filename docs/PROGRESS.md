@@ -38,7 +38,7 @@ which is not what the repository is for. That inverts the usual rule — the
 pic/cat-sheet.png     the sheet the importer reads      NOT in git, 2.8 MB
 pic/photos/           the four original photographs     NOT in git, 46 MB
 pic/archive/          three superseded sheets           NOT in git, 7.4 MB
-assets/               layer PNGs + cat.json + tray/icon IN git, 700 KB
+assets/               layer PNGs + cat.json + tray/icon IN git, 470 KB
 ```
 
 `assets/` is the whole of what the app loads at runtime, so committing it is what
@@ -118,6 +118,7 @@ src/renderer/src/
   pixel-ratio.ts keeps the canvas sharp across monitors of different DPI
 scripts/
   import-art.mjs   art sheet -> layer PNGs + cat.json + tray/app icons + preview
+  check-clearance.mjs  proves the cat cannot clip its window, over every pose
 docs/
   SPEC.md          the spec, and the architecture as built
   PROGRESS.md      this file
@@ -197,7 +198,7 @@ links to `/releases/latest`, which always resolves to the newest one, so the lin
 needs no editing per version.
 
 ```
-gh release create v0.1.0 "dist/Now Now-Setup-0.1.0.exe" --title "Now Now 0.1.0" --notes "Windows, per-user install, unsigned."
+gh release create v0.2.0 "dist/Now Now-Setup-0.2.0.exe" --title "Now Now 0.2.0" --notes "Windows, per-user install, unsigned."
 ```
 
 Without `gh`: Releases -> Draft a new release -> attach the file.
@@ -208,7 +209,7 @@ Without `gh`: Releases -> Draft a new release -> attach the file.
   differential downloads, and this app has no auto-updater.
 
 **Verified** by installing nothing and running `dist/win-unpacked/Now Now.exe`
-directly: window came up at 580×414 (so `cat.json` resolved through
+directly: window came up at 580×414, the size at the time (so `cat.json` resolved through
 `process.resourcesPath`), the cat rendered (so the art loaded from inside the
 asar), and the tray icon appeared as "Now Now" in the notification overflow
 (so `tray.png` resolved too — Windows 11 hides new tray icons, so it is under
@@ -423,8 +424,8 @@ at quarter-resolution as the spec suggested. Averaging alpha into each cell
 clickable while plainly drawn on screen, and whiskers would go the same way.
 Max-pooling fixes the erosion but **dilates** by up to a cell, which closed the
 14px gap between the cat's ears to about 6px. Full resolution avoids the choice
-entirely and costs 83 KB for the whole cat, with an identical single-index
-lookup. If art ever grows enough to matter, max-pool down — being generous about
+entirely and costs 83 KB on the placeholder art — 71 KB on the 220 px cat that
+shipped — with an identical single-index lookup. If art ever grows enough to matter, max-pool down — being generous about
 the outline is the right way to be wrong for a click target.
 
 **8. The sheet's body cut-out has the cat's own tail baked into it**, curled
@@ -487,8 +488,10 @@ time. `app.disableHardwareAcceleration()` is **not** needed here.
 | real art capped to 30 fps *(measured, not shipped)* | ~15.5%¹ | ~21.5%¹ |
 
 ¹ the real-art figures were measured at a 409×409 window, before the tail was
-moved out from under the body; the window is now 580×414, so expect a little
-more. The 30 fps row was measured on the placeholder build; the ratio should hold. Memory ~410 MB across
+moved out from under the body, and then the window grew to 580×414 — expect a
+little more than the table says. All of it predates the 2026-08-21 resize to a
+220 px cat in a 436×316 window, which cuts the composited area by about 40% and
+should pull every figure back down; not re-measured. The 30 fps row was measured on the placeholder build; the ratio should hold. Memory ~410 MB across
 4 processes. The cat renders at 60 fps; `app.ticker.maxFPS = 30` in
 `renderer/src/main.ts` roughly a third off both figures and is invisible for
 motion this slow. Not applied — it was never asked for.
@@ -514,11 +517,18 @@ motion this slow. Not applied — it was never asked for.
   agreement. That is the breathing sweeping the head's crown across a fixed
   point.
 
-**Window clearance** (computed against `assets/cat.json` by walking the real
-transform chain — root mirror, body breath, head lift, walk bob, tail swinging
-±26° about its −24° rest, both facings): closest approach of any opaque pixel to a
-window edge is **5.9 px**. Before the fix the tail overhung by up to 55 px on the
-mirrored side.
+**Window clearance** — `npm run check:clearance`, which walks the real transform
+chain against `assets/cat.json` (root mirror, body breath, head lift, walk bob,
+tail swinging ±26° about its −24° rest, both facings) and exits non-zero if any
+opaque pixel leaves the window. Closest approach is **9.3 px** on the current 220 px cat, and was **5.9 px** on the
+300 px one. It went up because `MOTION_MARGIN` is a constant 24 px that was
+deliberately not scaled down with the art, while two of the three motions it
+covers did shrink. Before the tail was moved out from under the body it overhung
+by up to 55 px on the mirrored side.
+
+The binding case is not the tail: it is the top of the head, on a deep sleeping
+breath plus a walk bob plus the lift the cat gets while held. That is the
+combination to re-check if any of those numbers move.
 
 Both figures are unchanged by the dissolve, which is the point: it only touches
 alpha near the head's lower outline, and every one of those pixels has opaque

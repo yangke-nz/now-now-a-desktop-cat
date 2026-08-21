@@ -98,7 +98,7 @@ otherwise swallowed activating the window.
 
 - **The size comes from the art, not from code.** The asset script measures the
   assembled cat and writes `window` into `assets/cat.json`; `main/assets.ts`
-  reads it. Currently 580×414 with the root at (290, 324). Regenerating the
+  reads it. Currently 436×316 with the root at (218, 244). Regenerating the
   assets resizes the window with no code change, and the renderer reads the same
   number from the same place.
 - Shown on `ready-to-show` with `showInactive`, not `show`: the cat appearing
@@ -159,9 +159,10 @@ asked for.** Reducing a cell to the average alpha erodes anything thinner than
 the cell: a 4 px ear tip stopped being clickable while it was plainly drawn.
 Reducing to the maximum fixes the erosion but dilates the outline, which closed
 the 14 px gap between the ears down to about 6. Keeping every pixel avoids the
-choice for a few tens of KB; if the art ever grows enough to matter, max-pooling
-down is the direction to go, since being generous about the outline is the right
-way to be wrong for a click target.
+choice for 71 KB of masks at the current size, which grows with the square of the
+cat's height; if the art ever grows enough to matter, max-pooling down is the
+direction to go, since being generous about the outline is the right way to be
+wrong for a click target.
 
 ### Dragging (`main/input.ts`)
 
@@ -317,11 +318,14 @@ pieces.
 It finds each piece as the largest alpha island inside a named search rectangle
 (rectangles beat exact coordinates — the gaps are generous, and it stays obvious
 what to change if the sheet is regenerated), trims them, scales everything by
-one factor so the assembled cat is ~300 px tall, dissolves the head's lower
+one factor so the assembled cat is `TARGET_HEIGHT` tall (220 px — the one knob
+for the cat's size, and the only thing that needs changing to resize it),
+dissolves the head's lower
 outline into the chest so it doesn't end on a cut edge, and sizes the window to
 the assembly — swinging each rotating layer through its whole sweep rather than
 measuring it once at rest, plus 24 px of slack for the motions that don't
-rotate. Outputs, all into `assets/`:
+rotate. `check-clearance.mjs` is the check on that arithmetic. Outputs, all into
+`assets/`:
 
 ```
 body.png  tail.png  head.png  head-closed.png  shadow.png
@@ -371,6 +375,11 @@ numbers; this is the list to re-check after touching the shell or the art.
   animates: the silhouette changes shape as the layers move.
 - Dragging picks the cat up, it stays where it is dropped, and crossing a
   monitor boundary with different scaling neither teleports nor resizes it.
+- The cat never reaches the edge of its own window, in any pose or either
+  facing. `npm run check:clearance` proves this against the current art and
+  fails if it stops being true — the two ways to break it are retuning a pose in
+  behaviour.ts to reach further, and changing the art without re-running the
+  importer's margins.
 - The cat stays on top of a maximised window.
 - Walking stops at display edges, and a cat left hanging off one can get back.
 - Blink and ear twitch don't fire on a visible fixed rhythm.
@@ -431,7 +440,9 @@ src/
       pointer.ts     mouse events, the 30 Hz loop, the drag lifecycle
       pixel-ratio.ts keeps the canvas matched to the monitor's DPI
 assets/            generated PNGs + cat.json — committed, unlike pic/
-scripts/           the offline asset pipeline
+scripts/
+  import-art.mjs       the offline asset pipeline
+  check-clearance.mjs  proves the cat cannot clip its own window
 docs/              this file, the handover notes, the screenshot
 ```
 

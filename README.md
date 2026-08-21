@@ -125,8 +125,11 @@ No AI model runs at runtime. The app only plays back pre-baked textures.
 
 - Windows only in practice. The window flags include the macOS incantations, but
   nothing has been tested there.
-- The cat is about 300 px tall and sits in a window a little larger than that,
-  leaving room for the tail to swing.
+- The cat is about 220 px tall and sits in a window a little larger than that,
+  leaving room for the tail to swing. Both numbers come from the art: change
+  `TARGET_HEIGHT` in `scripts/import-art.mjs`, re-run `npm run assets`, and the
+  window follows. `npm run check:clearance` then proves the cat still cannot
+  reach the edge of it in any pose.
 
 ## Licence
 

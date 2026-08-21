@@ -1,11 +1,11 @@
 {
   "window": {
-    "width": 580,
-    "height": 414
+    "width": 436,
+    "height": 316
   },
   "root": [
-    290,
-    324
+    218,
+    244
   ],
   "layers": [
     {
@@ -13,8 +13,8 @@
       "file": "shadow.png",
       "parent": null,
       "pivot": [
-        166,
-        45
+        122,
+        33
       ],
       "position": [
         0,
@@ -27,8 +27,8 @@
       "file": "body.png",
       "parent": null,
       "pivot": [
-        151,
-        240
+        111,
+        176
       ],
       "position": [
         0,
@@ -41,12 +41,12 @@
       "file": "tail.png",
       "parent": "body",
       "pivot": [
-        183,
-        60
+        134,
+        44
       ],
       "position": [
-        78,
-        137
+        57,
+        100
       ],
       "silhouette": true,
       "behind": true,
@@ -57,12 +57,12 @@
       "file": "head.png",
       "parent": "body",
       "pivot": [
-        75,
-        140
+        55,
+        102
       ],
       "position": [
-        199,
-        79
+        146,
+        58
       ],
       "silhouette": true,
       "closedFile": "head-closed.png"

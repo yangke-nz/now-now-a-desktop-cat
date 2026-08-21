@@ -35,9 +35,11 @@ import { Point } from 'pixi.js'
  * the erosion but dilates the silhouette by up to a cell in every direction,
  * which closed the 14px gap between the cat's ears down to about 6px.
  *
- * Keeping every pixel avoids the choice entirely and costs 83 KB for the whole
- * cat (roughly double that for photo-derived art). The lookup is the same
- * single array index either way. If the art ever grows enough for that to
+ * Keeping every pixel avoids the choice entirely and costs 71 KB for the whole
+ * cat as it currently stands - the sum of the silhouette layers' dimensions,
+ * counting both of the blink's textures - which grows with the square of the
+ * importer's TARGET_HEIGHT. The lookup is the same single array index either
+ * way. If the art ever grows enough for that to
  * matter, max-pooling down is the direction to go — being generous about the
  * outline is the right way to be wrong for a click target.
  */
