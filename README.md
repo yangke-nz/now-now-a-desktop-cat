@@ -1,6 +1,13 @@
 # Now Now — a desktop cat
 
 <p align="center">
+  <a href="https://github.com/yangke-nz/now-now-a-desktop-cat/releases/latest"><img src="https://img.shields.io/github/v/release/yangke-nz/now-now-a-desktop-cat?style=flat-square&label=release&color=8b6f5e" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platform-Windows-8b6f5e?style=flat-square" alt="Platform: Windows">
+  <img src="https://img.shields.io/badge/built%20with-Electron%20%2B%20PixiJS-8b6f5e?style=flat-square" alt="Built with Electron and PixiJS">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-8b6f5e?style=flat-square" alt="Code licence: MIT"></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshot.png" alt="Now Now, sitting on the desktop" width="420">
 </p>
 
